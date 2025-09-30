@@ -1,0 +1,26 @@
+{
+  "name": "nodeprueba",
+  "version": "1.0.0",
+  "description": "pruebas",
+  "homepage": "https://github.com/lucero0607/QuintoLunes.git",
+  "bugs": {
+    "url": "https://github.com/lucero0607/QuintoLunes.git"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucero0607/QuintoLunes.git"
+  },
+  "license": "ISC",
+  "author": "Lucero",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "dev": "nodemon app.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
