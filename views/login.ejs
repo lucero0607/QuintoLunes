@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Iniciar sesión</h2>
+
+    <!-- Mensaje de sesión expirada -->
+    <% if (typeof expired !== 'undefined' && expired) { %>
+      <div style="background-color: #ffe6e6; color: #cc0000; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+        ⚠️ Tu sesión ha expirado. Inicia sesión nuevamente.
+      </div>
+    <% } %>
+
+    <!-- Mensaje de registro exitoso -->
+    <% if (typeof success !== 'undefined' && success == '1') { %>
+      <div style="background-color: #e6ffe6; color: #006600; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+        ✅ Registro exitoso. Ahora puedes iniciar sesión.
+      </div>
+    <% } %>
+
+    <!-- Formulario de login con rol -->
+    <form action="/auth/login" method="POST" class="form">
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+      <input type="password" name="password" placeholder="Contraseña" required>
+      
+      <!-- Campo de rol -->
+      <select name="role" required class="form-input">
+        <option value="" disabled selected>Selecciona tu rol</option>
+        <option value="admin">Administrador</option>
+        <option value="user">Usuario</option>
+      </select>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p>¿No tienes cuenta? <a href="/register">Regístrate aquí</a></p>
+  </div>
+</body>
+</html>

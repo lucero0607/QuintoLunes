@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Bienvenido 👋</h1>
+    <h2><%= user.email %></h2>
+    
+    <!-- Mostrar rol -->
+    <p>Rol: <strong><%= user.role %></strong></p>
+
+    <p>Has iniciado sesión correctamente en el panel del <%= user.role === 'admin' ? 'administrador' : 'usuario' %>.</p>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+
+    <a href="/auth/logout">
+      <button>Cerrar sesión</button>
+    </a>
+  </div>
+
+  <script>
+    // ⏳ Cierra sesión automáticamente después de 20 segundos
+    setTimeout(() => {
+      alert('⚠️ Tu sesión ha expirado. Vuelve a iniciar sesión.');
+      window.location.href = '/auth/logout';
+    }, 20000); // 20 segundos = 20000 ms
+  </script>
+</body>
+</html>

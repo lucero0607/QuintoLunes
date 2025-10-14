@@ -1,7 +1,7 @@
 const express=require('express');
 
 const router=express.Router();
-const usersControllers=require(`../controllers/userControllers`)
+const usersControllers=require(`../controllers/userController`)
 
 router.get(`/`,usersControllers.getAllUsers)
 
